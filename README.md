@@ -26,7 +26,7 @@ back to cached data and tells the user. Forecast outages don't break the report.
 
 ## Run it locally
 
-Requirements: Python 3.11+, Node.js 20+.
+Requirements: Python 3.11+, Node.js 20+ (`brew install node` or the LTS installer from nodejs.org).
 
 **1. Backend (API on http://127.0.0.1:8000, docs at /docs)**
 
@@ -35,7 +35,7 @@ cd backend
 python3 -m venv .venv
 source .venv/bin/activate        # Windows: .venv\Scripts\activate
 pip install -r requirements-dev.txt
-uvicorn app.main:app --reload
+python -m uvicorn app.main:app --reload   # 'python -m' guarantees the venv's packages are used
 ```
 
 **2. Frontend (in a second terminal, http://localhost:5173)**
