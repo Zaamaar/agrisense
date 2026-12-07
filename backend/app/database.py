@@ -7,7 +7,8 @@ from sqlalchemy.orm import DeclarativeBase, Mapped, mapped_column, sessionmaker
 from .config import DATABASE_URL
 
 connect_args = {"check_same_thread": False} if DATABASE_URL.startswith("sqlite") else {}
-engine = create_engine(DATABASE_URL, connect_args=connect_args)
+# pool_pre_ping drops connections a serverless Postgres has closed while the function was idle.
+engine = create_engine(DATABASE_URL, connect_args=connect_args, pool_pre_ping=True)
 SessionLocal = sessionmaker(bind=engine, autoflush=False, expire_on_commit=False)
 
 
@@ -63,11 +64,19 @@ class ApiCache(Base):
     fetched_at: Mapped[datetime] = mapped_column(DateTime(timezone=True), default=utcnow)
 
 
+_initialised = False
+
+
 def init_db() -> None:
-    Base.metadata.create_all(engine)
+    global _initialised
+    if not _initialised:
+        Base.metadata.create_all(engine)  # idempotent: creates missing tables only
+        _initialised = True
 
 
 def get_db():
+    # Also initialised here because some serverless runtimes skip the app's startup event.
+    init_db()
     db = SessionLocal()
     try:
         yield db

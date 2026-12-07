@@ -54,6 +54,22 @@ The Vite dev server proxies `/api` to the backend, so no extra configuration is 
 cd backend && pytest -q
 ```
 
+## Deploy to Vercel (free)
+
+The repo deploys as **one Vercel project with two services**: the root `vercel.json` sends `/api/*` to
+the FastAPI backend and everything else to the Vite frontend, on the same domain, so no CORS or API URL setup is needed.
+
+1. In Vercel, **Add New → Project**, import `Zaamaar/agrisense`. Keep Root Directory `./` and the **Services** preset.
+2. Click **Deploy**.
+3. Add a free database: project **Storage → Create Database → Neon (Postgres)**, connect it to all environments.
+   It sets `DATABASE_URL`, which the backend picks up automatically and creates its tables on first use.
+4. **Redeploy** (Deployments → ⋯ → Redeploy), then open `https://<your-project>.vercel.app/api/status`.
+   It should say `"database": "persistent"`. Without step 3 it says `ephemeral`: the app works, but data is lost
+   whenever Vercel recycles the server.
+
+Optional environment variables: see `backend/.env.example`. Set `OPEN_METEO_ENABLED=false` once you charge customers,
+unless you have an Open-Meteo commercial key.
+
 ## Website & dashboard
 
 | Route | Page |
