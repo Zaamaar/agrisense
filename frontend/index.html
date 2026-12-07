@@ -1,16 +1,94 @@
 <!doctype html>
-<html lang="en">
+<html lang="en-NG">
   <head>
     <meta charset="UTF-8" />
-    <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🌽</text></svg>" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <meta name="description" content="Farm with Plotly turns climate, weather and soil data into planting plans and yield estimates." />
+
+    <title>Farm with Plotly | Know when to plant, plan what you'll harvest</title>
+    <meta name="description" content="Know when to plant and plan what you will harvest. Farm with Plotly turns climate records, weather forecasts and soil data into planting plans and yield estimates for farms in Nigeria." />
+    <meta name="robots" content="index, follow, max-image-preview:large" />
+    <link rel="canonical" href="https://farmwithplotly.com/" />
+    <meta name="theme-color" content="#14301F" />
+    <meta name="application-name" content="Farm with Plotly" />
+    <meta name="author" content="Farm with Plotly" />
+    <meta name="geo.region" content="NG" />
+
+    <!-- Icons -->
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <link rel="icon" href="/favicon-32.png" sizes="32x32" type="image/png" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+    <link rel="manifest" href="/site.webmanifest" />
+
+    <!-- Open Graph (WhatsApp, Facebook, LinkedIn) -->
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="Farm with Plotly" />
+    <meta property="og:locale" content="en_NG" />
+    <meta property="og:url" content="https://farmwithplotly.com/" />
+    <meta property="og:title" content="Farm with Plotly | Know when to plant, plan what you'll harvest" />
+    <meta property="og:description" content="Planting windows, yield estimates and weather risks for your farm, from 25 years of climate data, live forecasts and your soil test." />
+    <meta property="og:image" content="https://farmwithplotly.com/og-image.png" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content="Farm with Plotly: know when to plant, plan what you'll harvest" />
+
+    <!-- X / Twitter -->
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="Farm with Plotly | Know when to plant, plan what you'll harvest" />
+    <meta name="twitter:description" content="Planting windows, yield estimates and weather risks for your farm, from climate data, live forecasts and your soil test." />
+    <meta name="twitter:image" content="https://farmwithplotly.com/og-image.png" />
+
+    <!-- Structured data for search engines -->
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@graph": [
+          {
+            "@type": "Organization",
+            "@id": "https://farmwithplotly.com/#organization",
+            "name": "Farm with Plotly",
+            "url": "https://farmwithplotly.com/",
+            "logo": "https://farmwithplotly.com/icon-512.png",
+            "email": "contact@farmwithplotly.com",
+            "areaServed": "NG",
+            "contactPoint": {
+              "@type": "ContactPoint",
+              "email": "contact@farmwithplotly.com",
+              "contactType": "customer support",
+              "availableLanguage": ["English"]
+            }
+          },
+          {
+            "@type": "WebSite",
+            "@id": "https://farmwithplotly.com/#website",
+            "url": "https://farmwithplotly.com/",
+            "name": "Farm with Plotly",
+            "publisher": { "@id": "https://farmwithplotly.com/#organization" },
+            "inLanguage": "en-NG"
+          },
+          {
+            "@type": "SoftwareApplication",
+            "name": "Farm with Plotly",
+            "url": "https://farmwithplotly.com/",
+            "applicationCategory": "BusinessApplication",
+            "operatingSystem": "Web",
+            "description": "Farm intelligence for planting decisions: planting windows, soil suitability, yield estimates, weather risks and a farm advisor, built on NASA POWER climate data and live forecasts.",
+            "offers": { "@type": "Offer", "price": "0", "priceCurrency": "NGN", "description": "Free for farmers during the pilot" },
+            "publisher": { "@id": "https://farmwithplotly.com/#organization" }
+          }
+        ]
+      }
+    </script>
+
+    <!-- Fonts -->
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@500&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet" />
-    <title>Farm with Plotly | Know when to plant</title>
   </head>
   <body>
+    <noscript>
+      Farm with Plotly turns climate records, weather forecasts and soil data into planting plans and yield estimates
+      for farms in Nigeria. Please enable JavaScript to use the app. Contact: contact@farmwithplotly.com
+    </noscript>
     <div id="root"></div>
     <script type="module" src="/src/main.jsx"></script>
   </body>

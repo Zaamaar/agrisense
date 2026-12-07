@@ -1,7 +1,8 @@
 // Public contact details used by the contact and legal pages.
 export const COMPANY = {
   brand: 'Farm with Plotly',
-  email: '', // e.g. 'hello@yourdomain.com'. Leave empty to hide it on the contact page
+  email: 'contact@farmwithplotly.com',
+  website: 'https://farmwithplotly.com',
   phone: '', // optional
   city: 'Nigeria',
   lastUpdated: '7 December 2026',

@@ -71,6 +71,7 @@ function Footer() {
           <p className="font-display font-semibold text-white">Company</p>
           <Link className={a} to="/about">About</Link>
           <Link className={a} to="/contact">Contact</Link>
+          <a className={a} href="mailto:contact@farmwithplotly.com">contact@farmwithplotly.com</a>
         </div>
         <div className={col}>
           <p className="font-display font-semibold text-white">Legal</p>

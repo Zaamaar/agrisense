@@ -1,4 +1,5 @@
 import { Link } from 'react-router-dom'
+import { useSeo } from '../seo.js'
 import PageHeader from '../PageHeader.jsx'
 import { IconDatabase, IconShield, IconSprout, IconUsers } from '../Icons.jsx'
 
@@ -16,6 +17,7 @@ const ROADMAP = [
 ]
 
 export default function AboutPage() {
+  useSeo({ title: 'About us', path: '/about', description: 'Farm with Plotly helps African agriculture plan with data. Our mission, values and roadmap, starting with maize in Nigeria.' })
   return (
     <>
       <PageHeader eyebrow="About us" title="Helping African agriculture plan with data, not guesswork">

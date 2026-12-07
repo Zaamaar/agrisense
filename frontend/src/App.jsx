@@ -10,6 +10,7 @@ import PricingPage from './site/pages/PricingPage.jsx'
 import ContactPage from './site/pages/ContactPage.jsx'
 import { PrivacyPage, TermsPage } from './site/pages/LegalPages.jsx'
 import { Logo } from './site/Brand.jsx'
+import { useSeo } from './site/seo.js'
 
 function ScrollToTop() {
   const { pathname, hash } = useLocation()
@@ -27,6 +28,8 @@ const navClass = ({ isActive }) =>
   `rounded-lg px-3 py-1.5 text-sm font-medium ${isActive ? 'bg-leaf-700 text-white' : 'text-leaf-100 hover:bg-leaf-700/60'}`
 
 function AppLayout() {
+  const { pathname } = useLocation()
+  useSeo({ title: 'Dashboard', path: pathname, noindex: true })
   return (
     <div className="min-h-screen">
       <header className="bg-forest-900 text-white">
@@ -52,6 +55,8 @@ function AppLayout() {
 }
 
 function NotFound() {
+  const { pathname } = useLocation()
+  useSeo({ title: 'Page not found', path: pathname, noindex: true })
   return (
     <div className="container-page py-24 text-center">
       <p className="eyebrow text-leaf-600">404</p>

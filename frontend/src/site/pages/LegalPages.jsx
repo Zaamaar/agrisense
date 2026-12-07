@@ -4,6 +4,7 @@
 import { Link } from 'react-router-dom'
 import PageHeader from '../PageHeader.jsx'
 import { COMPANY } from '../company.js'
+import { useSeo } from '../seo.js'
 
 function LegalDoc({ eyebrow, title, sections }) {
   const slug = (s) => s.toLowerCase().replace(/[^a-z0-9]+/g, '-')
@@ -37,6 +38,7 @@ function LegalDoc({ eyebrow, title, sections }) {
 }
 
 export function PrivacyPage() {
+  useSeo({ title: 'Privacy policy', path: '/privacy', description: 'How Farm with Plotly collects, uses and protects personal data, in line with the Nigeria Data Protection Act 2023.' })
   return (
     <LegalDoc eyebrow="Legal" title="Privacy policy" sections={[
       ['About this policy', <p>This policy explains how Farm with Plotly ("we", "us") collects and uses your personal data
@@ -69,19 +71,20 @@ export function PrivacyPage() {
         24 months. Logs are kept for a short period for security.</p>],
       ['Your rights', <>
         <p>You have the right to access, correct, delete or move your personal data, to object to or restrict processing, and to withdraw
-          consent. To use these rights, contact us through our <Link className="text-leaf-600 underline" to="/contact">contact page</Link>. You may also complain to the Nigeria Data Protection Commission.</p>
+          consent. To use these rights, email <a className="text-leaf-600 underline" href={`mailto:${COMPANY.email}`}>{COMPANY.email}</a> or use our <Link className="text-leaf-600 underline" to="/contact">contact page</Link>. You may also complain to the Nigeria Data Protection Commission.</p>
       </>],
       ['Security', <p>We use reasonable technical and organisational measures to protect your data. No system is perfectly secure, so please
         do not put sensitive personal information in farm notes.</p>],
       ['Children', <p>Farm with Plotly is not intended for children under 18, and we do not knowingly collect their data.</p>],
       ['Changes', <p>We may update this policy. We will change the date at the top and, for significant changes, tell users on the website.</p>],
-      ['Contact', <p>Questions about privacy? Use our <Link className="text-leaf-600 underline" to="/contact">contact page</Link>.</p>],
+      ['Contact', <p>Questions about privacy? Email <a className="text-leaf-600 underline" href={`mailto:${COMPANY.email}`}>{COMPANY.email}</a> or use our <Link className="text-leaf-600 underline" to="/contact">contact page</Link>.</p>],
     ]} />
   )
 }
 
 export function TermsPage() {
   const C = COMPANY
+  useSeo({ title: 'Terms and conditions', path: '/terms', description: 'The terms for using the Farm with Plotly website and farm dashboard.' })
   return (
     <LegalDoc eyebrow="Legal" title="Terms & conditions" sections={[
       ['About these terms', <p>These terms govern your use of the {C.brand} website and dashboard.
@@ -115,7 +118,7 @@ export function TermsPage() {
         courts of Nigeria.</p>],
       ['Changes', <p>We may update these terms. The date at the top shows the latest version. Continuing to use the service after a
         change means you accept the updated terms.</p>],
-      ['Contact', <p>Questions about these terms? Use our <Link className="text-leaf-600 underline" to="/contact">contact page</Link>.</p>],
+      ['Contact', <p>Questions about these terms? Email <a className="text-leaf-600 underline" href={`mailto:${C.email}`}>{C.email}</a> or use our <Link className="text-leaf-600 underline" to="/contact">contact page</Link>.</p>],
     ]} />
   )
 }

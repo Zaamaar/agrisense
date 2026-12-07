@@ -1,4 +1,5 @@
 import { useState } from 'react'
+import { useSeo } from '../seo.js'
 import { api } from '../../api.js'
 import PageHeader from '../PageHeader.jsx'
 import { COMPANY } from '../company.js'
@@ -15,6 +16,7 @@ const TOPICS = [
 const EMPTY = { name: '', email: '', organisation: '', topic: 'demo', message: '', website: '' }
 
 export default function ContactPage() {
+  useSeo({ title: 'Contact us', path: '/contact', description: 'Book a demo, join the Farm with Plotly pilot or ask us anything. Email contact@farmwithplotly.com.' })
   const [form, setForm] = useState(EMPTY)
   const [status, setStatus] = useState('idle')
   const [error, setError] = useState(null)

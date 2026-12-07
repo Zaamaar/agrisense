@@ -70,6 +70,11 @@ the FastAPI backend and everything else to the Vite frontend, on the same domain
 Optional environment variables: see `backend/.env.example`. Set `OPEN_METEO_ENABLED=false` once you charge customers,
 unless you have an Open-Meteo commercial key.
 
+### Custom domain
+
+Production domain: **https://farmwithplotly.com**. Canonical URLs, the sitemap, robots.txt and social share tags all
+point to it (`frontend/index.html`, `frontend/public/`, `frontend/src/site/seo.js`).
+
 ## Website & dashboard
 
 | Route | Page |

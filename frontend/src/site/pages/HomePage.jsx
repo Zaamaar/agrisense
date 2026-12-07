@@ -1,4 +1,5 @@
 import { Link } from 'react-router-dom'
+import { useSeo } from '../seo.js'
 import { CropRows, DashboardPreview, FieldContours, MiniCalendar } from '../Visuals.jsx'
 import {
   IconArrow, IconBank, IconCalendar, IconChart, IconChat, IconCheck, IconCloudRain, IconDatabase,
@@ -44,6 +45,7 @@ const FAQ = [
 ]
 
 export default function HomePage() {
+  useSeo({ path: '/' })
   return (
     <>
       {/* Hero */}

@@ -1,4 +1,5 @@
 import { Link } from 'react-router-dom'
+import { useSeo } from '../seo.js'
 import PageHeader from '../PageHeader.jsx'
 import { IconCheck } from '../Icons.jsx'
 
@@ -18,6 +19,7 @@ const PLANS = [
 ]
 
 export default function PricingPage() {
+  useSeo({ title: 'Pricing', path: '/pricing', description: 'Farm with Plotly is free for farmers during our pilot. Pilot partnerships for cooperatives and custom plans for agricultural lenders.' })
   return (
     <>
       <PageHeader eyebrow="Pricing" title="Free for farmers while we prove it works">
