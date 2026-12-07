@@ -60,3 +60,15 @@ def test_advisor_endpoint(client):
     a = client.post(f"/api/farms/{fid}/advisor", json={"question": "When should I plant?"}).json()
     assert "planting" in a["intents"] and "window" in a["answer"]
     assert client.post("/api/farms/999/advisor", json={"question": "hi there"}).status_code == 404
+
+
+def test_contact_form(client):
+    from app.database import ContactMessage, SessionLocal
+    msg = {"name": "Ada", "email": "ada@example.com", "topic": "pilot",
+           "message": "We run a 300 ha cooperative and want to pilot this."}
+    assert client.post("/api/contact", json=msg).status_code == 201
+    assert client.post("/api/contact", json=msg | {"email": "not-an-email"}).status_code == 422
+    assert client.post("/api/contact", json=msg | {"message": "short"}).status_code == 422
+    assert client.post("/api/contact", json=msg | {"website": "spam.example"}).status_code == 201
+    with SessionLocal() as db:
+        assert db.query(ContactMessage).count() == 1

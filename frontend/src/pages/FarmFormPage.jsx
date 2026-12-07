@@ -63,7 +63,7 @@ export default function FarmFormPage() {
     setSaving(true)
     try {
       const saved = id ? await api.updateFarm(id, payload) : await api.createFarm(payload)
-      navigate(`/farms/${saved.id}`)
+      navigate(`/app/farms/${saved.id}`)
     } catch (err) {
       setError(err.message)
       setSaving(false)

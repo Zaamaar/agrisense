@@ -40,3 +40,13 @@ class FarmOut(FarmBase):
 
 class AdvisorQuestion(BaseModel):
     question: str = Field(min_length=2, max_length=1000)
+
+
+class ContactCreate(BaseModel):
+    name: str = Field(min_length=1, max_length=120)
+    email: str = Field(min_length=3, max_length=200, pattern=r"^[^@\s]+@[^@\s]+\.[^@\s]+$")
+    organisation: str | None = Field(default=None, max_length=160)
+    topic: Literal["demo", "pilot", "partnership", "support", "other"] = "other"
+    message: str = Field(min_length=10, max_length=5000)
+    # Honeypot: real users never fill this hidden field.
+    website: str | None = Field(default=None, max_length=200)

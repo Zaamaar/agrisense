@@ -54,6 +54,18 @@ The Vite dev server proxies `/api` to the backend, so no extra configuration is 
 cd backend && pytest -q
 ```
 
+## Website & dashboard
+
+| Route | Page |
+| --- | --- |
+| `/` | Marketing homepage |
+| `/about`, `/pricing`, `/contact` | Company pages (contact form saves to the database via `POST /api/contact`) |
+| `/privacy`, `/terms` | Legal pages: **draft templates, have a Nigerian lawyer review them before launch** |
+| `/app` | Farm dashboard |
+
+Before going live, fill in the company details (legal name, RC number, address, emails) in
+`frontend/src/site/company.js`. The legal pages read from it.
+
 ## Project structure
 
 ```
@@ -69,6 +81,7 @@ backend/
       advisor.py           rule-based advisor
   tests/                   unit + API tests (network fully mocked)
 frontend/
+  src/site/                marketing website: layout, pages, brand, illustrations
   src/pages/               farm list, farm form, farm dashboard
   src/components/          charts, map picker, advisor chat
 docs/METHODOLOGY.md        how every number is calculated

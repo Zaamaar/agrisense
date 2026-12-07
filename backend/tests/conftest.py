@@ -65,11 +65,12 @@ def fake_http(monkeypatch):
 def client(fake_http):
     from fastapi.testclient import TestClient
 
-    from app.database import ApiCache, Farm, SessionLocal
+    from app.database import ApiCache, ContactMessage, Farm, SessionLocal
     from app.main import app
     with TestClient(app) as c:
         with SessionLocal() as db:
             db.query(ApiCache).delete()
             db.query(Farm).delete()
+            db.query(ContactMessage).delete()
             db.commit()
         yield c

@@ -41,6 +41,19 @@ class Farm(Base):
     updated_at: Mapped[datetime] = mapped_column(DateTime(timezone=True), default=utcnow, onupdate=utcnow)
 
 
+class ContactMessage(Base):
+    """Messages from the public contact form."""
+    __tablename__ = "contact_messages"
+
+    id: Mapped[int] = mapped_column(Integer, primary_key=True)
+    name: Mapped[str] = mapped_column(String(120))
+    email: Mapped[str] = mapped_column(String(200))
+    organisation: Mapped[str | None] = mapped_column(String(160), nullable=True)
+    topic: Mapped[str] = mapped_column(String(40))
+    message: Mapped[str] = mapped_column(Text)
+    created_at: Mapped[datetime] = mapped_column(DateTime(timezone=True), default=utcnow)
+
+
 class ApiCache(Base):
     """Cached responses from external data providers, so we respect rate limits and survive outages."""
     __tablename__ = "api_cache"

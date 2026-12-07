@@ -2,11 +2,11 @@ from fastapi import APIRouter, Depends, HTTPException
 from sqlalchemy import select
 from sqlalchemy.orm import Session
 
-from ..database import Farm, get_db
+from ..database import ContactMessage, Farm, get_db
 from ..intelligence import advisor
 from ..intelligence.crops import CROPS
 from ..intelligence.engine import build_report
-from ..schemas import AdvisorQuestion, FarmCreate, FarmOut
+from ..schemas import AdvisorQuestion, ContactCreate, FarmCreate, FarmOut
 from ..services import data_sources as ds
 
 router = APIRouter(prefix="/api")
@@ -93,3 +93,12 @@ def farm_report(farm_id: int, db: Session = Depends(get_db)):
 def ask_advisor(farm_id: int, body: AdvisorQuestion, db: Session = Depends(get_db)):
     farm = _get_farm(db, farm_id)
     return advisor.answer(body.question, farm, _report(db, farm))
+
+
+@router.post("/contact", status_code=201)
+def contact(body: ContactCreate, db: Session = Depends(get_db)):
+    if not body.website:  # silently drop bot submissions
+        data = body.model_dump(exclude={"website"})
+        db.add(ContactMessage(**data))
+        db.commit()
+    return {"status": "received"}

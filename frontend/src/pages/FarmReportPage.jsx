@@ -33,7 +33,7 @@ export default function FarmReportPage() {
     if (!window.confirm(`Delete "${farm.name}"? This cannot be undone.`)) return
     try {
       await api.deleteFarm(id)
-      navigate('/')
+      navigate('/app')
     } catch (e) {
       setError(e.message)
     }
@@ -49,7 +49,7 @@ export default function FarmReportPage() {
     <div className="space-y-6">
       <div className="flex flex-wrap items-start justify-between gap-4">
         <div>
-          <Link to="/" className="text-sm text-leaf-600 hover:underline">← All farms</Link>
+          <Link to="/app" className="text-sm text-leaf-600 hover:underline">← All farms</Link>
           <h1 className="mt-1 text-2xl font-bold text-leaf-900">{farm.name}</h1>
           <p className="text-sm text-stone-600">
             {farm.hectares} ha · {report.crop.name} ({report.crop.maturity_class} maturity) · planting {farm.planting_date}
@@ -58,7 +58,7 @@ export default function FarmReportPage() {
         </div>
         <div className="flex gap-2">
           <button onClick={load} className="btn-ghost">Refresh</button>
-          <Link to={`/farms/${id}/edit`} className="btn-ghost">Edit</Link>
+          <Link to={`/app/farms/${id}/edit`} className="btn-ghost">Edit</Link>
           <button onClick={remove} className="btn-ghost text-red-700">Delete</button>
         </div>
       </div>

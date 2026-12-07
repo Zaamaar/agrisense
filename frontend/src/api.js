@@ -30,4 +30,5 @@ export const api = {
   deleteFarm: (id) => request(`/api/farms/${id}`, { method: 'DELETE' }),
   getReport: (id) => request(`/api/farms/${id}/report`),
   ask: (id, question) => request(`/api/farms/${id}/advisor`, { method: 'POST', body: JSON.stringify({ question }) }),
+  contact: (msg) => request('/api/contact', { method: 'POST', body: JSON.stringify(msg) }),
 }
