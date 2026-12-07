@@ -36,10 +36,10 @@ def answer(question: str, farm, report: dict) -> dict:
             fs = w["forecast_summary"]
             if fs:
                 parts.append(f"The next 7 days are forecast to bring {fs['rain_next_7_days_mm']} mm of rain; "
-                             "plant after a soaking rain of about 20–25 mm.")
+                             "plant after a soaking rain of about 20 to 25 mm.")
                 sources.add("Open-Meteo forecast")
         elif intent == "yield" and y:
-            parts.append(f"Estimated yield is {y['t_ha']} t/ha (likely range {y['low_t_ha']}–{y['high_t_ha']} t/ha), "
+            parts.append(f"Estimated yield is {y['t_ha']} t/ha (likely between {y['low_t_ha']} and {y['high_t_ha']} t/ha), "
                          f"or about {y['production_t']} tonnes from {farm.hectares} ha. The biggest limiting factor is "
                          f"{y['limiting_factor'].lower()}. Confidence is {y['confidence']}: this is a planning estimate, "
                          "not a guarantee.")
@@ -51,7 +51,7 @@ def answer(question: str, farm, report: dict) -> dict:
         elif intent == "soil":
             parts.append(f"Soil rating: {soil['rating']}. " + " ".join(soil["notes"]))
             if soil["assumed_fields"]:
-                parts.append("Some soil values are assumed — a soil test would make this more reliable.")
+                parts.append("Some soil values are assumed. A soil test would make this more reliable.")
             sources.add("Farmer soil test" if not soil["assumed_fields"] else "Default soil assumptions")
         elif intent == "weather":
             fs = w["forecast_summary"]
@@ -80,5 +80,5 @@ def answer(question: str, farm, report: dict) -> dict:
                 parts.append("You can ask me about planting time, yield, fertiliser, soil, weather or pests.")
 
     if not parts:
-        parts.append("I don't have enough data to answer that yet — weather data may be temporarily unavailable.")
+        parts.append("I don't have enough data to answer that yet. Weather data may be temporarily unavailable.")
     return {"answer": " ".join(dict.fromkeys(parts)), "intents": intents, "sources": sorted(sources)}

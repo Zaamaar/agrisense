@@ -95,7 +95,7 @@ export default function FarmFormPage() {
         </div>
         <div>
           <div className="mb-1 flex items-center justify-between">
-            <span className="label mb-0">Location * — click the map to pin your farm</span>
+            <span className="label mb-0">Location *: click the map to pin your farm</span>
             <button type="button" onClick={useMyLocation} className="text-sm font-medium text-leaf-600 hover:underline">Use my location</button>
           </div>
           <LocationPicker lat={lat} lng={lng} onPick={pick} />
@@ -144,7 +144,7 @@ export default function FarmFormPage() {
       <section className="card space-y-4">
         <div>
           <h2 className="font-semibold">2. Soil test (optional)</h2>
-          <p className="text-xs text-stone-500">Leave blank if unknown — we will use typical values and lower the confidence.</p>
+          <p className="text-xs text-stone-500">Not sure? Leave it blank. We'll use typical values and lower the confidence.</p>
         </div>
         <div className="grid gap-4 sm:grid-cols-3">
           <div>

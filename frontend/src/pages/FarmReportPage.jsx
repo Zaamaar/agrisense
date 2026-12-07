@@ -40,7 +40,7 @@ export default function FarmReportPage() {
   }
 
   if (error) return <ErrorBox message={error} onRetry={load} />
-  if (!report) return <Spinner label="Analysing farm — fetching climate and weather data…" />
+  if (!report) return <Spinner label="Analysing your farm. Fetching climate and weather data…" />
 
   const { yield: y, season, planting, soil, status, weather } = report
   const plannedMonth = Number(planting.planned_date.slice(5, 7))
@@ -70,10 +70,10 @@ export default function FarmReportPage() {
       )}
 
       <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
-        <Stat label="Estimated yield" value={y ? `${y.t_ha} t/ha` : '—'}
-          sub={y ? `Likely ${y.low_t_ha}–${y.high_t_ha} t/ha · ${y.confidence} confidence` : 'Needs climate data'} />
-        <Stat label="Expected production" value={y ? `${y.production_t} t` : '—'}
-          sub={y ? `Range ${y.production_low_t}–${y.production_high_t} t from ${farm.hectares} ha` : ''} />
+        <Stat label="Estimated yield" value={y ? `${y.t_ha} t/ha` : 'Not available'}
+          sub={y ? `Likely ${y.low_t_ha} to ${y.high_t_ha} t/ha · ${y.confidence} confidence` : 'Needs climate data'} />
+        <Stat label="Expected production" value={y ? `${y.production_t} t` : 'Not available'}
+          sub={y ? `Between ${y.production_low_t} and ${y.production_high_t} t from ${farm.hectares} ha` : ''} />
         <Stat label="Crop stage" value={status.stage}
           sub={`Expected harvest ${status.expected_harvest}${status.days_since_planting < 0 ? ` · plants in ${-status.days_since_planting} days` : ` · day ${status.days_since_planting}`}`} />
         <Stat label="Soil" value={soil.rating} sub={`pH ${soil.ph} · ${soil.texture} · OC ${soil.organic_carbon_pct}% (${soil.data_quality})`} />
@@ -98,7 +98,7 @@ export default function FarmReportPage() {
           <section className="card">
             <SectionTitle hint={weather.forecast_summary
               ? `${weather.forecast_summary.total_rain_mm} mm expected over ${weather.forecast_summary.rainy_days} rainy days · longest dry run ${weather.forecast_summary.longest_dry_run_days} days`
-              : 'Live forecast unavailable — using long-term climate normals instead.'}>
+              : 'The live forecast is unavailable right now, so this shows long term climate averages instead.'}>
               {weather.forecast ? '16-day weather forecast' : 'Typical climate at this location'}
             </SectionTitle>
             {weather.forecast
@@ -170,7 +170,7 @@ export default function FarmReportPage() {
           </section>
 
           <section className="card">
-            <SectionTitle hint="Rule-based and grounded in your farm data — no paid AI service.">Farm advisor</SectionTitle>
+            <SectionTitle hint="Answers come from your own farm data. No paid AI service.">Farm advisor</SectionTitle>
             <Advisor farmId={id} />
           </section>
 

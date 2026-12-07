@@ -35,8 +35,8 @@ export default function AboutPage() {
             the data that could inform them is scattered, technical or expensive.
           </p>
           <p>
-            We started with maize in Nigeria — an important food and commercial crop with a clear planting decision —
-            and we are building outwards from there, one crop and one region at a time.
+            We started with maize in Nigeria because it matters as both food and income, and the planting decision is clear.
+            We are building outwards from there, one crop and one region at a time.
           </p>
         </div>
       </section>

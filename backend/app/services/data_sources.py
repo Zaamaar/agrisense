@@ -99,7 +99,7 @@ def nasa_power_climatology(db: Session, lat: float, lon: float, http_get: HttpGe
         return out
 
     result = SourceResult(name="NASA POWER climatology", status="unavailable",
-                          licence="NASA open data — free, no restriction on commercial use; attribution requested",
+                          licence="NASA open data. Free, with no limit on commercial use; attribution requested",
                           url="https://power.larc.nasa.gov/")
     return _fetch(db, f"power-clim:{_coord_key(lat, lon)}", timedelta(days=30), fetch, result)
 
@@ -127,7 +127,7 @@ def nasa_power_recent(db: Session, lat: float, lon: float, today: date | None = 
         return days
 
     result = SourceResult(name="NASA POWER daily observations", status="unavailable",
-                          licence="NASA open data — free, no restriction on commercial use; attribution requested",
+                          licence="NASA open data. Free, with no limit on commercial use; attribution requested",
                           url="https://power.larc.nasa.gov/")
     return _fetch(db, f"power-daily:{_coord_key(lat, lon)}:{end.isoformat()}", timedelta(hours=12), fetch, result)
 
@@ -136,7 +136,7 @@ def open_meteo_forecast(db: Session, lat: float, lon: float, http_get: HttpGet |
     """16-day daily forecast. Optional: the platform works without it."""
     http_get = http_get or default_http_get
     result = SourceResult(name="Open-Meteo 16-day forecast", status="disabled",
-                          licence="CC BY 4.0 data; free API is non-commercial only — commercial use needs a paid key",
+                          licence="CC BY 4.0 data. The free API is for non-commercial use; commercial use needs a paid key",
                           url="https://open-meteo.com/")
     if not config.OPEN_METEO_ENABLED:
         return result

@@ -1,4 +1,4 @@
-"""Soil suitability scoring. Returns a multiplicative factor (0–1) plus explanations."""
+"""Soil suitability scoring. Returns a multiplicative factor (0 to 1) plus explanations."""
 
 TEXTURE_FACTOR = {
     "loam": 1.0, "sandy loam": 1.0, "silt loam": 1.0, "clay loam": 0.97, "sandy clay loam": 0.97,
@@ -42,18 +42,18 @@ def assess_soil(soil_ph: float | None, soil_texture: str | None, organic_carbon_
     factor = round(f_ph * f_tex * f_oc, 3)
 
     if ph < 5.5:
-        ph_note = f"pH {ph} is acidic for maize (optimal 5.8–7.0); phosphorus availability and root growth suffer."
+        ph_note = f"pH {ph} is acidic for maize (best range 5.8 to 7.0), which limits phosphorus and root growth."
     elif ph > 7.5:
-        ph_note = f"pH {ph} is alkaline for maize (optimal 5.8–7.0); watch for zinc and iron deficiency."
+        ph_note = f"pH {ph} is alkaline for maize (best range 5.8 to 7.0). Watch for zinc and iron deficiency."
     elif ph_factor(ph) < 1:
-        ph_note = f"pH {ph} is slightly outside the optimal 5.8–7.0 range for maize."
+        ph_note = f"pH {ph} is slightly outside the best range of 5.8 to 7.0 for maize."
     else:
-        ph_note = f"pH {ph} is within the optimal 5.8–7.0 range for maize."
+        ph_note = f"pH {ph} is within the best range of 5.8 to 7.0 for maize."
 
     if texture in POORLY_DRAINED:
-        tex_note = f"{texture.capitalize()} holds water well but drains slowly — waterlogging risk in heavy rain."
+        tex_note = f"{texture.capitalize()} holds water well but drains slowly, so heavy rain can waterlog it."
     elif texture in DROUGHTY:
-        tex_note = f"{texture.capitalize()} drains fast and holds little water — crops feel dry spells sooner."
+        tex_note = f"{texture.capitalize()} drains fast and holds little water, so crops feel dry spells sooner."
     else:
         tex_note = f"{texture.capitalize()} is a good texture for maize."
 

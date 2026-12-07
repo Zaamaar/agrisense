@@ -14,14 +14,19 @@ function Recenter({ lat, lng }) {
   return null
 }
 
+// Keep the map on Africa: no repeated world copies and no grey space past the poles when zooming out.
+const BOUNDS = [[-40, -30], [40, 65]]
+
 export default function LocationPicker({ lat, lng, onPick }) {
   const hasPoint = Number.isFinite(lat) && Number.isFinite(lng)
-  const center = hasPoint ? [lat, lng] : [7.6, 4.2] // South-west Nigeria
+  const center = hasPoint ? [lat, lng] : [9.1, 8.7] // Nigeria
   return (
-    <MapContainer center={center} zoom={hasPoint ? 10 : 7} className="h-72 w-full rounded-xl border border-stone-200" scrollWheelZoom>
+    <MapContainer center={center} zoom={hasPoint ? 10 : 6} minZoom={4} maxZoom={18} maxBounds={BOUNDS}
+      maxBoundsViscosity={1} worldCopyJump={false} className="h-72 w-full rounded-xl border border-stone-200" scrollWheelZoom>
       <TileLayer
         attribution='&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors'
         url="https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png"
+        noWrap
       />
       <ClickHandler onPick={onPick} />
       {hasPoint && (

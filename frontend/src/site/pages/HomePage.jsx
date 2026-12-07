@@ -23,9 +23,9 @@ const FEATURES = [
 ]
 
 const STEPS = [
-  { n: '01', title: 'Add your farm', text: 'Drop a pin, enter hectares and planting date. Add a soil test if you have one — it is optional.' },
+  { n: '01', title: 'Add your farm', text: 'Drop a pin, enter hectares and planting date. If you have a soil test, add it too. It’s optional.' },
   { n: '02', title: 'We gather the data', text: 'Farm with Plotly pulls climate history, recent rainfall and the forecast for that exact spot, then scores soil and season.' },
-  { n: '03', title: 'Get your plan', text: 'Planting window, yield range, risks and practical recommendations — on one page, on any phone.' },
+  { n: '03', title: 'Get your plan', text: 'Your planting window, yield range, risks and practical advice, all on one page that works on any phone.' },
 ]
 
 const AUDIENCES = [
@@ -61,7 +61,7 @@ export default function HomePage() {
             </p>
             <div className="mt-8 flex flex-wrap gap-3">
               <Link to="/app/farms/new" className="btn bg-sprout-400 px-5 py-3 text-base text-forest-900 hover:bg-[#c6ec7a]">
-                Analyse a farm — free <IconArrow className="h-5 w-5" />
+                Analyse a farm for free <IconArrow className="h-5 w-5" />
               </Link>
               <Link to="/#how-it-works" className="btn border border-white/30 px-5 py-3 text-base text-white hover:bg-white/10">
                 See how it works
@@ -209,7 +209,7 @@ export default function HomePage() {
               <h3 className="flex items-center gap-2 text-lg font-semibold text-forest-900"><IconShield className="h-6 w-6 text-leaf-600" /> What we do</h3>
               <ul className="mt-4 space-y-3 text-sm text-stone-700">
                 {['Show a likely range, not a single magic number', 'Name the data source behind every figure',
-                  'Mark any value we had to assume', 'Keep working when a data service goes down — and tell you'].map((t) => (
+                  'Mark any value we had to assume', 'Keep working when a data service goes down, and tell you when it happens'].map((t) => (
                   <li key={t} className="flex gap-3"><IconCheck className="h-5 w-5 shrink-0 text-leaf-600" />{t}</li>
                 ))}
               </ul>
@@ -218,7 +218,7 @@ export default function HomePage() {
               <h3 className="flex items-center gap-2 text-lg font-semibold text-forest-900"><IconDatabase className="h-6 w-6 text-soil-700" /> What we won't claim</h3>
               <ul className="mt-4 space-y-3 text-sm text-stone-700">
                 {['That any forecast or yield estimate is guaranteed', 'That our model is validated before it has been tested on real harvests',
-                  'That AI replaces your agronomist or extension officer', 'That free data is perfect — every source has limits'].map((t) => (
+                  'That AI replaces your agronomist or extension officer', 'That free data is perfect. Every source has its limits'].map((t) => (
                   <li key={t} className="flex gap-3"><IconX className="h-5 w-5 shrink-0 text-soil-500" />{t}</li>
                 ))}
               </ul>

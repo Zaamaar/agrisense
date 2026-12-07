@@ -32,7 +32,7 @@ STAGES = [
     (0.10, "Vegetative growth"),
     (0.50, "Tasselling & silking (flowering)"),
     (0.65, "Grain filling"),
-    (1.0, "Mature — ready for harvest"),
+    (1.0, "Mature and ready for harvest"),
 ]
 
 

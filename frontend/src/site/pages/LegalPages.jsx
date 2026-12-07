@@ -39,6 +39,8 @@ function LegalDoc({ eyebrow, title, sections }) {
 export function PrivacyPage() {
   return (
     <LegalDoc eyebrow="Legal" title="Privacy policy" sections={[
+      ['About this policy', <p>This policy explains how Farm with Plotly ("we", "us") collects and uses your personal data
+        when you use our website and dashboard. We handle personal data in line with the Nigeria Data Protection Act 2023.</p>],
       ['What we collect', <>
         <ul>
           <li><b>Farm information</b> you enter: farm name, owner or manager name, location coordinates, size, crop, planting date,
@@ -51,14 +53,13 @@ export function PrivacyPage() {
       ['How we use it', <ul>
         <li>To generate farm reports: planting windows, yield estimates, risks and recommendations.</li>
         <li>To reply to your enquiries and run our pilot programme.</li>
-        <li>To improve our models — for example, comparing estimates with actual harvests that pilot partners choose to share.</li>
+        <li>To improve our models, for example by comparing estimates with actual harvests that pilot partners choose to share.</li>
         <li>To keep the service secure and working.</li>
       </ul>],
       ['Legal basis', <p>We rely on your consent (for example when you submit the contact form), on performing our service at your request,
-        and on our legitimate interest in running, securing and improving Farm with Plotly. You can withdraw consent at any time.
-        We process personal data in line with the Nigeria Data Protection Act 2023.</p>],
+        and on our legitimate interest in running, securing and improving Farm with Plotly. You can withdraw consent at any time.</p>],
       ['Who we share it with', <>
-        <p>We do not sell personal data. To build a report we send the farm's coordinates — not your name — to our weather data providers
+        <p>We do not sell personal data. To build a report we send the farm's coordinates (never your name) to our weather data providers
           (NASA POWER and Open-Meteo). Our hosting providers process data on our behalf under contract.</p>
         <p>We may disclose data where required by law or to protect our rights and users.</p>
       </>],
@@ -85,8 +86,8 @@ export function TermsPage() {
     <LegalDoc eyebrow="Legal" title="Terms & conditions" sections={[
       ['About these terms', <p>These terms govern your use of the {C.brand} website and dashboard.
         By using {C.brand} you agree to them. If you do not agree, please do not use the service.</p>],
-      ['The service', <p>{C.brand} provides agricultural decision-support information — including planting windows, soil suitability,
-        weather summaries, yield estimates, risks and recommendations — generated from public data sources and the information you enter.
+      ['The service', <p>{C.brand} provides agricultural decision support information, such as planting windows, soil suitability,
+        weather summaries, yield estimates, risks and recommendations. It is generated from public data sources and the information you enter.
         During the pilot phase the service is provided free of charge and features may change.</p>],
       ['Estimates are not guarantees', <>
         <p><b>Please read this section carefully.</b> Weather forecasts, climate data, soil information and yield estimates are uncertain.

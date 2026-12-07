@@ -70,7 +70,7 @@ export function DashboardPreview() {
           <div className="rounded-xl bg-forest-900 p-3">
             <p className="text-[11px] text-leaf-200">Estimated yield</p>
             <p className="font-display text-2xl font-bold text-sprout-400">3.88 <span className="text-sm">t/ha</span></p>
-            <p className="font-mono text-[10px] text-leaf-200">range 2.6 – 5.0</p>
+            <p className="font-mono text-[10px] text-leaf-200">range 2.6 to 5.0</p>
           </div>
           <div className="rounded-xl bg-soil-100 p-3">
             <p className="text-[11px] text-soil-700">Best planting window</p>
@@ -90,7 +90,7 @@ export function DashboardPreview() {
       </div>
       <div className="absolute -right-3 -top-5 hidden rounded-xl bg-sun-400 px-3 py-2 shadow-lg sm:block">
         <p className="font-mono text-[10px] font-medium text-soil-900">ADVISOR</p>
-        <p className="text-xs font-semibold text-soil-900">“Plant after 20–25 mm of rain.”</p>
+        <p className="text-xs font-semibold text-soil-900">“Plant after 20 to 25 mm of rain.”</p>
       </div>
     </div>
   )

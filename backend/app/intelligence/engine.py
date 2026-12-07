@@ -141,7 +141,7 @@ def build_report(farm, climatology: dict | None, forecast: list[dict] | None,
             "limiting_factor": limiting,
             "confidence": "low" if assumed_inputs >= 3 else "moderate",
             "method": "Transparent baseline model: attainable yield × soil, water, temperature, nutrient and loss "
-                      "factors. Not yet calibrated against harvest records — treat as a planning estimate.",
+                      "factors. Not yet calibrated against harvest records, so treat it as a planning estimate.",
             "assumed_inputs": soil["assumed_fields"] + ([] if n_given else ["nitrogen_kg_ha"]),
             "nitrogen_kg_ha_used": n,
         }
@@ -222,7 +222,7 @@ def assess_risks(farm, crop, soil, season, fc, status, planting_month_ok, n, n_g
                                "The 16-day forecast shows a run of days with under 1 mm of rain."))
         if fc["max_daily_rain_mm"] >= 50:
             risks.append(_risk("heavy-rain", "medium", "Heavy rainfall forecast",
-                               f"Up to {fc['max_daily_rain_mm']} mm in a single day — risk of erosion, waterlogging "
+                               f"Up to {fc['max_daily_rain_mm']} mm in a single day. Expect erosion, waterlogging "
                                "and fertiliser washout."))
     if fc and in_season and fc["max_temp_c"] and fc["max_temp_c"] >= crop["heat_stress_tmax_c"]:
         risks.append(_risk("heat-forecast", "medium", "Hot days forecast",
@@ -235,7 +235,7 @@ def assess_risks(farm, crop, soil, season, fc, status, planting_month_ok, n, n_g
         risks.append(_risk("alkalinity", "medium", "Alkaline soil", f"Soil pH {soil['ph']} may cause micronutrient deficiency."))
     if soil["organic_carbon_pct"] < 1.0:
         risks.append(_risk("low-om", "medium", "Low soil organic matter",
-                           f"Organic carbon {soil['organic_carbon_pct']}% — lower fertility and water holding."))
+                           f"Organic carbon {soil['organic_carbon_pct']}%, which means lower fertility and less water held in the soil."))
     if n < 60:
         risks.append(_risk("low-n", "high" if n < 30 else "medium", "Low nitrogen plan",
                            f"{n:.0f} kg N/ha is well below the ~{crop['recommended_n_kg_ha']} kg N/ha usually recommended."))
@@ -268,14 +268,14 @@ def recommendations(farm, crop, soil, season, fc, status, risks, windows, planti
             add("Planting", "Forecast supports planting: enough rain expected in the next week to moisten the seedbed.",
                 f"{fc['rain_next_7_days_mm']} mm forecast in the next 7 days.")
         elif not farm.irrigated:
-            add("Planting", "Wait for a soaking rain (about 20–25 mm) before planting.",
+            add("Planting", "Wait for a soaking rain (about 20 to 25 mm) before planting.",
                 f"Only {fc['rain_next_7_days_mm']} mm forecast in the next 7 days.")
     if "timing" in ids or "early-dry" in ids:
         add("Planting", "Consider moving your planting date into the recommended window, or plan supplementary irrigation.",
             "Planting outside the window raises the risk of poor establishment or water stress.")
     if "acidity" in ids:
-        add("Soil", "Apply agricultural lime before planting (typically 1–2 t/ha, based on a lime-requirement test).",
-            "Raising pH towards 6.0–6.5 improves phosphorus availability.")
+        add("Soil", "Apply agricultural lime before planting (usually 1 to 2 t/ha, based on a lime-requirement test).",
+            "Raising pH towards 6.0 to 6.5 improves phosphorus availability.")
     if "low-om" in ids:
         add("Soil", "Incorporate manure, compost or crop residues (around 5 t/ha) before planting.",
             "Builds organic matter, nutrient supply and water holding capacity.")
@@ -285,7 +285,7 @@ def recommendations(farm, crop, soil, season, fc, status, risks, windows, planti
         add("Soil", "Mulch and split fertiliser into smaller doses.", "Sandy soil loses water and nutrients quickly.")
     add("Fertiliser",
         f"Target about {crop['recommended_n_kg_ha']} kg N/ha: NPK 15-15-15 at planting, then urea top-dressing "
-        "4–6 weeks after planting.",
+        "4 to 6 weeks after planting.",
         f"Your current plan is {n:.0f} kg N/ha. Splitting nitrogen reduces losses in heavy rain.")
     add("Agronomy", "Use a spacing of about 75 cm × 25 cm (one plant per stand, ~53,000 plants/ha).",
         "A common extension recommendation for maize in Nigeria; adjust for your variety.")
