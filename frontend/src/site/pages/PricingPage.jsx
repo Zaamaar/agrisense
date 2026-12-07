@@ -21,7 +21,7 @@ export default function PricingPage() {
   return (
     <>
       <PageHeader eyebrow="Pricing" title="Free for farmers while we prove it works">
-        We are in our pilot phase. Farmers use AgriSense at no cost while we validate our estimates against real harvests.
+        We are in our pilot phase. Farmers use Farm with Plotly at no cost while we validate our estimates against real harvests.
       </PageHeader>
       <section className="container-page py-20">
         <div className="grid gap-6 lg:grid-cols-3">

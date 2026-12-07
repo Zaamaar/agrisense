@@ -8,7 +8,7 @@ async function request(path, options = {}) {
       ...options,
     })
   } catch {
-    throw new Error('Cannot reach the AgriSense server. Is the backend running?')
+    throw new Error('Cannot reach the Farm with Plotly server. Is the backend running?')
   }
   if (res.status === 204) return null
   const body = await res.json().catch(() => null)

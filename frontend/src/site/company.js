@@ -1,12 +1,8 @@
-// Fill these in before going live. Legal pages and the contact page read from here.
+// Public contact details used by the contact and legal pages.
 export const COMPANY = {
-  brand: 'AgriSense',
-  legalName: '[REGISTERED COMPANY NAME]',
-  rcNumber: '[CAC RC NUMBER]',
-  address: '[REGISTERED ADDRESS], Nigeria',
-  email: '', // e.g. 'hello@agrisense.ng' — leave empty to hide it on the contact page
-  privacyEmail: '[PRIVACY CONTACT EMAIL]',
-  phone: '', // optional, e.g. '+234 …'
+  brand: 'Farm with Plotly',
+  email: '', // e.g. 'hello@yourdomain.com' — leave empty to hide it on the contact page
+  phone: '', // optional
   city: 'Nigeria',
   lastUpdated: '7 December 2026',
 }

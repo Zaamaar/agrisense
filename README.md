@@ -1,6 +1,6 @@
-# 🌽 AgriSense
+# 🌽 Farm with Plotly
 
-**Agricultural intelligence for planting decisions.** AgriSense combines long-term climate data, observed and forecast
+**Agricultural intelligence for planting decisions.** Farm with Plotly combines long-term climate data, observed and forecast
 weather, soil test results and crop parameters to tell a farmer **when to plant, how suitable their land is, what yield to
 plan for, and which risks to prepare for**, with every number traceable to its source.
 
@@ -21,8 +21,8 @@ MVP scope: **maize, Nigeria** (works anywhere with coordinates; parameters are t
 Costs nothing to run: no API keys, no paid services. If any data provider is down or rate-limited, the app falls
 back to cached data and tells the user. Forecast outages don't break the report.
 
-> **Estimates are not guarantees.** The yield model is a documented baseline that has not yet been calibrated against
-> harvest records. See [docs/METHODOLOGY.md](docs/METHODOLOGY.md).
+> **Estimates are not guarantees.** The yield model is a transparent baseline that has not yet been calibrated against
+> harvest records.
 
 ## Run it locally
 
@@ -79,8 +79,7 @@ unless you have an Open-Meteo commercial key.
 | `/privacy`, `/terms` | Legal pages: **draft templates, have a Nigerian lawyer review them before launch** |
 | `/app` | Farm dashboard |
 
-Before going live, fill in the company details (legal name, RC number, address, emails) in
-`frontend/src/site/company.js`. The legal pages read from it.
+Public contact details (email, phone) live in `frontend/src/site/company.js`.
 
 ## Project structure
 
@@ -100,7 +99,6 @@ frontend/
   src/site/                marketing website: layout, pages, brand, illustrations
   src/pages/               farm list, farm form, farm dashboard
   src/components/          charts, map picker, advisor chat
-docs/METHODOLOGY.md        how every number is calculated
 ```
 
 ## API

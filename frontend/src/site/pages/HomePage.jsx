@@ -24,7 +24,7 @@ const FEATURES = [
 
 const STEPS = [
   { n: '01', title: 'Add your farm', text: 'Drop a pin, enter hectares and planting date. Add a soil test if you have one — it is optional.' },
-  { n: '02', title: 'We gather the data', text: 'AgriSense pulls climate history, recent rainfall and the forecast for that exact spot, then scores soil and season.' },
+  { n: '02', title: 'We gather the data', text: 'Farm with Plotly pulls climate history, recent rainfall and the forecast for that exact spot, then scores soil and season.' },
   { n: '03', title: 'Get your plan', text: 'Planting window, yield range, risks and practical recommendations — on one page, on any phone.' },
 ]
 
@@ -35,7 +35,7 @@ const AUDIENCES = [
 ]
 
 const FAQ = [
-  ['Is AgriSense free?', 'Yes, during our pilot phase. Farmers in the pilot use it at no cost. See the pricing page for our plans for cooperatives and lenders.'],
+  ['Is Farm with Plotly free?', 'Yes, during our pilot phase. Farmers in the pilot use it at no cost. See the pricing page for our plans for cooperatives and lenders.'],
   ['Which crops do you support?', 'Maize today. Cassava, rice and soybeans are next. We add a crop only once its rules have been written up and reviewed.'],
   ['How accurate are the yield estimates?', 'They are planning estimates from a transparent model, not guarantees. We show a likely range and a confidence level, and we are calibrating the model against real harvests from pilot farms.'],
   ['Do I need a soil test?', 'No, but it helps. Without one we use typical values, mark them as assumed and widen the range.'],
@@ -56,7 +56,7 @@ export default function HomePage() {
               Know when to plant. <span className="text-sprout-400">Plan what you'll harvest.</span>
             </h1>
             <p className="mt-6 max-w-xl text-lg leading-relaxed text-leaf-100">
-              AgriSense turns climate records, weather forecasts and soil data into a clear planting plan for every farm,
+              Farm with Plotly turns climate records, weather forecasts and soil data into a clear planting plan for every farm,
               with a yield estimate you can actually check.
             </p>
             <div className="mt-8 flex flex-wrap gap-3">
@@ -98,7 +98,7 @@ export default function HomePage() {
           <p className="mt-4 text-lg leading-relaxed text-stone-600">
             Getting these wrong costs a season: seed that fails in a false start to the rains, fertiliser washed away,
             a harvest smaller than the loan assumed. The data to answer them exists, but it is scattered and hard to read.
-            AgriSense brings it together for one farm at a time.
+            Farm with Plotly brings it together for one farm at a time.
           </p>
         </div>
         <ol className="space-y-3">
@@ -155,7 +155,7 @@ export default function HomePage() {
             <p className="eyebrow text-sun-400">A real example</p>
             <h2 className="mt-3 text-3xl font-bold sm:text-4xl">When to plant maize near Ibadan</h2>
             <p className="mt-4 text-lg leading-relaxed text-soil-100">
-              This chart comes from a real AgriSense report using 25 years of NASA climate data for one location. Plant
+              This chart comes from a real Farm with Plotly report using 25 years of NASA climate data for one location. Plant
               between mid-March and mid-August and the rains carry the crop; plant in the dry season and the expected
               outcome drops below a fifth.
             </p>

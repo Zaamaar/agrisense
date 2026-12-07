@@ -1,5 +1,4 @@
-// DRAFT TEMPLATES — have a qualified Nigerian lawyer review both documents before public launch,
-// and fill in the placeholders in src/site/company.js.
+// Have a qualified Nigerian lawyer review both documents before public launch.
 // Sections are [heading, body] pairs, not rendered lists, so jsx-key does not apply.
 /* oxlint-disable react/jsx-key */
 import { Link } from 'react-router-dom'
@@ -38,14 +37,8 @@ function LegalDoc({ eyebrow, title, sections }) {
 }
 
 export function PrivacyPage() {
-  const C = COMPANY
   return (
     <LegalDoc eyebrow="Legal" title="Privacy policy" sections={[
-      ['Who we are', <>
-        <p>{C.brand} is operated by {C.legalName} (RC {C.rcNumber}), {C.address} ("we", "us"). We are the data controller for the
-          personal data described in this policy.</p>
-        <p>We process personal data in line with the Nigeria Data Protection Act 2023 and related regulations.</p>
-      </>],
       ['What we collect', <>
         <ul>
           <li><b>Farm information</b> you enter: farm name, owner or manager name, location coordinates, size, crop, planting date,
@@ -62,7 +55,8 @@ export function PrivacyPage() {
         <li>To keep the service secure and working.</li>
       </ul>],
       ['Legal basis', <p>We rely on your consent (for example when you submit the contact form), on performing our service at your request,
-        and on our legitimate interest in running, securing and improving AgriSense. You can withdraw consent at any time.</p>],
+        and on our legitimate interest in running, securing and improving Farm with Plotly. You can withdraw consent at any time.
+        We process personal data in line with the Nigeria Data Protection Act 2023.</p>],
       ['Who we share it with', <>
         <p>We do not sell personal data. To build a report we send the farm's coordinates — not your name — to our weather data providers
           (NASA POWER and Open-Meteo). Our hosting providers process data on our behalf under contract.</p>
@@ -74,13 +68,13 @@ export function PrivacyPage() {
         24 months. Logs are kept for a short period for security.</p>],
       ['Your rights', <>
         <p>You have the right to access, correct, delete or move your personal data, to object to or restrict processing, and to withdraw
-          consent. To use these rights, email {C.privacyEmail}. You may also complain to the Nigeria Data Protection Commission.</p>
+          consent. To use these rights, contact us through our <Link className="text-leaf-600 underline" to="/contact">contact page</Link>. You may also complain to the Nigeria Data Protection Commission.</p>
       </>],
       ['Security', <p>We use reasonable technical and organisational measures to protect your data. No system is perfectly secure, so please
         do not put sensitive personal information in farm notes.</p>],
-      ['Children', <p>AgriSense is not intended for children under 18, and we do not knowingly collect their data.</p>],
+      ['Children', <p>Farm with Plotly is not intended for children under 18, and we do not knowingly collect their data.</p>],
       ['Changes', <p>We may update this policy. We will change the date at the top and, for significant changes, tell users on the website.</p>],
-      ['Contact', <p>Questions about privacy: {C.privacyEmail}, or use our <Link className="text-leaf-600 underline" to="/contact">contact page</Link>.</p>],
+      ['Contact', <p>Questions about privacy? Use our <Link className="text-leaf-600 underline" to="/contact">contact page</Link>.</p>],
     ]} />
   )
 }
@@ -89,7 +83,7 @@ export function TermsPage() {
   const C = COMPANY
   return (
     <LegalDoc eyebrow="Legal" title="Terms & conditions" sections={[
-      ['About these terms', <p>These terms govern your use of the {C.brand} website and dashboard, operated by {C.legalName}, {C.address}.
+      ['About these terms', <p>These terms govern your use of the {C.brand} website and dashboard.
         By using {C.brand} you agree to them. If you do not agree, please do not use the service.</p>],
       ['The service', <p>{C.brand} provides agricultural decision-support information — including planting windows, soil suitability,
         weather summaries, yield estimates, risks and recommendations — generated from public data sources and the information you enter.
@@ -108,12 +102,12 @@ export function TermsPage() {
       </ul>],
       ['Data sources', <p>The service uses third-party data, including NASA POWER, Open-Meteo and OpenStreetMap. We are not responsible
         for errors in, or interruptions to, those sources. Attribution is shown where required.</p>],
-      ['Intellectual property', <p>The {C.brand} name, logo, design and software belong to {C.legalName} or its licensors. You keep ownership
+      ['Intellectual property', <p>The {C.brand} name, logo, design and software belong to {C.brand} or its licensors. You keep ownership
         of the farm data you enter and give us a licence to use it to provide and improve the service, as described in our
         <Link className="text-leaf-600 underline" to="/privacy"> privacy policy</Link>.</p>],
       ['Availability', <p>We aim to keep {C.brand} available but do not promise uninterrupted service. We may change, suspend or end
         features, especially during the pilot.</p>],
-      ['Limitation of liability', <p>To the extent permitted by law, {C.legalName} is not liable for indirect or consequential losses,
+      ['Limitation of liability', <p>To the extent permitted by law, {C.brand} is not liable for indirect or consequential losses,
         or for losses from crop failure, weather, yields, prices or decisions made using the service. Nothing in these terms limits
         liability that cannot be limited under Nigerian law.</p>],
       ['Governing law', <p>These terms are governed by the laws of the Federal Republic of Nigeria. Disputes will be handled by the

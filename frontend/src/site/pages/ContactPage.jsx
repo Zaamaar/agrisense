@@ -8,7 +8,7 @@ const TOPICS = [
   ['demo', 'Book a demo'],
   ['pilot', 'Join the pilot'],
   ['partnership', 'Partnership or investment'],
-  ['support', 'Help using AgriSense'],
+  ['support', 'Help using Farm with Plotly'],
   ['other', 'Something else'],
 ]
 

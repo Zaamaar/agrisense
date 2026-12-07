@@ -20,7 +20,7 @@ function Header() {
   return (
     <header className="sticky top-0 z-40 border-b border-soil-200/70 bg-soil-50/90 backdrop-blur">
       <div className="container-page flex h-16 items-center justify-between gap-4">
-        <Link to="/" aria-label="AgriSense home" onClick={() => setOpen(false)}><Logo /></Link>
+        <Link to="/" aria-label="Farm with Plotly home" onClick={() => setOpen(false)}><Logo /></Link>
         <nav className="hidden items-center gap-1 md:flex" aria-label="Main">
           {NAV.map((n) => n.to.includes('#')
             ? <Link key={n.to} to={n.to} className={linkClass({ isActive: false })}>{n.label}</Link>
@@ -70,7 +70,6 @@ function Footer() {
         <div className={col}>
           <p className="font-display font-semibold text-white">Company</p>
           <Link className={a} to="/about">About</Link>
-          <Link className={a} to="/about#methodology">Methodology</Link>
           <Link className={a} to="/contact">Contact</Link>
         </div>
         <div className={col}>
@@ -81,7 +80,7 @@ function Footer() {
       </div>
       <div className="border-t border-white/10">
         <div className="container-page flex flex-col gap-2 py-6 text-xs text-leaf-200 sm:flex-row sm:justify-between">
-          <p>© {YEAR} AgriSense. All rights reserved.</p>
+          <p>© {YEAR} Farm with Plotly. All rights reserved.</p>
           <p>Climate data courtesy of NASA POWER · Forecasts by Open-Meteo · Maps © OpenStreetMap contributors</p>
         </div>
       </div>

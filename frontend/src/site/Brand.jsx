@@ -15,7 +15,7 @@ export function LogoMark({ className = 'h-8 w-8' }) {
 export function Logo({ dark = false }) {
   return (
     <span className={`flex items-center gap-2 font-display text-lg font-bold tracking-tight ${dark ? 'text-white' : 'text-forest-900'}`}>
-      <LogoMark /> AgriSense
+      <LogoMark /> Farm with Plotly
     </span>
   )
 }

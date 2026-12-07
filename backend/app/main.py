@@ -14,7 +14,7 @@ async def lifespan(_app: FastAPI):
     yield
 
 
-app = FastAPI(title="AgriSense API", version="0.1.0",
+app = FastAPI(title="Farm with Plotly API", version="0.1.0",
               description="Agricultural intelligence: weather, soil and crop data for planting decisions.",
               lifespan=lifespan)
 app.add_middleware(CORSMiddleware, allow_origins=CORS_ORIGINS, allow_methods=["*"], allow_headers=["*"])

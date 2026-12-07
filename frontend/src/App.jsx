@@ -31,7 +31,7 @@ function AppLayout() {
     <div className="min-h-screen">
       <header className="bg-forest-900 text-white">
         <div className="mx-auto flex max-w-6xl items-center justify-between gap-4 px-4 py-3">
-          <Link to="/app" aria-label="AgriSense dashboard"><Logo dark /></Link>
+          <Link to="/app" aria-label="Farm with Plotly dashboard"><Logo dark /></Link>
           <nav className="flex items-center gap-1">
             <NavLink to="/app" end className={navClass}>Farms</NavLink>
             <NavLink to="/app/farms/new" className={navClass}>Add farm</NavLink>

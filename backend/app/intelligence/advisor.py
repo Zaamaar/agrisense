@@ -43,7 +43,7 @@ def answer(question: str, farm, report: dict) -> dict:
                          f"or about {y['production_t']} tonnes from {farm.hectares} ha. The biggest limiting factor is "
                          f"{y['limiting_factor'].lower()}. Confidence is {y['confidence']}: this is a planning estimate, "
                          "not a guarantee.")
-            sources.add("AgriSense baseline yield model")
+            sources.add("Farm with Plotly baseline yield model")
         elif intent == "fertiliser":
             rec = next((r for r in report["recommendations"] if r["category"] == "Fertiliser"), None)
             if rec:
