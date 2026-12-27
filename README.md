@@ -70,6 +70,13 @@ the FastAPI backend and everything else to the Vite frontend, on the same domain
 Optional environment variables: see `backend/.env.example`. Set `OPEN_METEO_ENABLED=false` once you charge customers,
 unless you have an Open-Meteo commercial key.
 
+### Prerendered public pages
+
+`npm run build` also writes the public pages (home, about, pricing, contact, privacy, terms) as full HTML, so they can be
+read without JavaScript and opened by direct link. To add a page, update `src/site/routes.jsx`, `PAGES` in
+`scripts/prerender.mjs` and `public/sitemap.xml`. The `/app` dashboard still renders in the browser only; its routing
+fallback is the `rewrites` entry under the `frontend` service in the root `vercel.json`.
+
 ### Custom domain
 
 Production domain: **https://farmwithplotly.com**. Canonical URLs, the sitemap, robots.txt and social share tags all

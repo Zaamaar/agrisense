@@ -81,7 +81,7 @@ function Footer() {
       </div>
       <div className="border-t border-white/10">
         <div className="container-page flex flex-col gap-2 py-6 text-xs text-leaf-200 sm:flex-row sm:justify-between">
-          <p>© {YEAR} Farm with Plotly. All rights reserved.</p>
+          <p suppressHydrationWarning>© {YEAR} Farm with Plotly. All rights reserved.</p>
           <p>Climate data courtesy of NASA POWER · Forecasts by Open-Meteo · Maps © OpenStreetMap contributors</p>
         </div>
       </div>
