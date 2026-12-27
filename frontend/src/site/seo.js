@@ -25,19 +25,42 @@ function setCanonical(href) {
   el.setAttribute('href', href)
 }
 
-/** Per-page title, description, canonical URL and social tags for this single-page app. */
-export function useSeo({ title, description = DEFAULT_DESCRIPTION, path = '/', noindex = false }) {
+function buildSeo({ title, description = DEFAULT_DESCRIPTION, path = '/', noindex = false }) {
+  const fullTitle = title ? `${title} | ${SITE_NAME}` : `${SITE_NAME} | Know when to plant, plan what you'll harvest`
+  const url = SITE_URL + path
+  return {
+    title: fullTitle,
+    canonical: url,
+    metas: [
+      ['name', 'description', description],
+      ['name', 'robots', noindex ? 'noindex, nofollow' : 'index, follow, max-image-preview:large'],
+      ['property', 'og:title', fullTitle],
+      ['property', 'og:description', description],
+      ['property', 'og:url', url],
+      ['name', 'twitter:title', fullTitle],
+      ['name', 'twitter:description', description],
+    ],
+  }
+}
+
+// Effects don't run while prerendering, so the page's tags are kept here for entry-server.jsx to collect.
+let serverSeo = null
+function recordServerSeo(options) {
+  serverSeo = buildSeo(options)
+}
+export function takeServerSeo() {
+  const seo = serverSeo
+  serverSeo = null
+  return seo
+}
+
+/** Per-page title, description, canonical URL and social tags, in the browser and in the prerendered HTML. */
+export function useSeo({ title, description, path, noindex }) {
+  if (import.meta.env.SSR) recordServerSeo({ title, description, path, noindex })
   useEffect(() => {
-    const fullTitle = title ? `${title} | ${SITE_NAME}` : `${SITE_NAME} | Know when to plant, plan what you'll harvest`
-    const url = SITE_URL + path
-    document.title = fullTitle
-    setMeta('name', 'description', description)
-    setMeta('name', 'robots', noindex ? 'noindex, nofollow' : 'index, follow, max-image-preview:large')
-    setMeta('property', 'og:title', fullTitle)
-    setMeta('property', 'og:description', description)
-    setMeta('property', 'og:url', url)
-    setMeta('name', 'twitter:title', fullTitle)
-    setMeta('name', 'twitter:description', description)
-    setCanonical(url)
+    const seo = buildSeo({ title, description, path, noindex })
+    document.title = seo.title
+    seo.metas.forEach((meta) => setMeta(...meta))
+    setCanonical(seo.canonical)
   }, [title, description, path, noindex])
 }

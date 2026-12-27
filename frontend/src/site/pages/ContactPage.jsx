@@ -67,7 +67,12 @@ export default function ContactPage() {
               <button className="btn-ghost mt-6" onClick={() => setStatus('idle')}>Send another message</button>
             </div>
           ) : (
-            <form onSubmit={submit} className="space-y-4">
+            <form method="post" onSubmit={submit} className="space-y-4">
+              <noscript>
+                <p className="rounded-lg bg-soil-100 p-3 text-sm text-soil-900">
+                  This form needs JavaScript. You can email us at {COMPANY.email} instead.
+                </p>
+              </noscript>
               <div className="grid gap-4 sm:grid-cols-2">
                 <div>
                   <label className="label" htmlFor="c-name">Your name *</label>
